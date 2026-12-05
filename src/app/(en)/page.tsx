@@ -6,6 +6,7 @@ import { EquitySlider } from "@/components/home/EquitySlider";
 import { FloatingCard } from "@/components/home/FloatingCard";
 import { GoalCards } from "@/components/home/GoalCards";
 import { HeroChat } from "@/components/home/HeroChat";
+import { ChatPeekPhoto, HeadlinePhotos, HeroPhotoStrip } from "@/components/home/HeroPhotos";
 import { LicensedStatesMap } from "@/components/home/LicensedStatesMap";
 import { QuestionFeed } from "@/components/home/QuestionFeed";
 import { ReviewsCarousel } from "@/components/Reviews";
@@ -35,7 +36,10 @@ export default function Home() {
         <section aria-label="Introduction" className="relative isolate overflow-hidden">
           <div aria-hidden="true" className="platinum" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-mist" />
-          <div className="relative mx-auto max-w-5xl space-y-6 px-4 pb-16 pt-14 text-center sm:px-6 sm:pt-20">
+          <div className="relative mx-auto max-w-[92rem] px-4 pb-16 pt-14 text-center sm:px-6 sm:pt-20">
+          {/* 3-photo mockup (Dec 2026): who each product is for, beside the headline and peeking from behind the chat. */}
+          <HeadlinePhotos />
+          <div className="relative mx-auto max-w-5xl space-y-6">
             <TypedHeadline
               className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
               lead="Tap your home equity"
@@ -49,8 +53,14 @@ export default function Home() {
               <span aria-hidden="true">⚡</span> HELOCs can close in as little as 5 days*
             </p>
             <div className="pt-4">
-              <HeroChat examples={featured.map((e) => e.question)} />
+              <div className="relative mx-auto max-w-3xl">
+                <ChatPeekPhoto />
+                <div className="relative z-10">
+                  <HeroChat examples={featured.map((e) => e.question)} />
+                </div>
+              </div>
             </div>
+            <HeroPhotoStrip />
             {/* 4.2 Questions people are asking */}
             {featured.length > 0 && (
               <div className="pt-6">
@@ -66,6 +76,7 @@ export default function Home() {
             <p className="mx-auto max-w-2xl text-xs leading-relaxed text-brand-slate">
               *Based on select HELOC programs. Timing varies with your application, property, and approval, and isn&apos;t guaranteed.
             </p>
+          </div>
           </div>
         </section>
 
