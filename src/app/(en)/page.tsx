@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Disclosures } from "@/components/Disclosures";
 import { FaqTabs } from "@/components/FaqTabs";
@@ -36,18 +37,36 @@ export default function Home() {
           <div aria-hidden="true" className="platinum" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-mist" />
           <div className="relative mx-auto max-w-5xl space-y-6 px-4 pb-16 pt-14 text-center sm:px-6 sm:pt-20">
-            <TypedHeadline
-              className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
-              lead="Tap your home equity"
-              phrases={["and keep your low rate.", "with a reverse mortgage.", "with a HELOC.", "with a Reverse 2nd.", "with a DSCR loan."]}
-            />
-            <p className="mx-auto max-w-3xl text-base leading-relaxed sm:text-xl">
-              Access cash with HELOCs, reverse mortgages, and home loans. Ask our AI mortgage assistant anything, and our team will take it from
-              there.
-            </p>
-            <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-brand-slate shadow-sm ring-1 ring-brand-steel/20">
-              <span aria-hidden="true">⚡</span> HELOCs can close in as little as 5 days*
-            </p>
+            {/* House-photo mockup (Dec 2026): headline off-center to the left, one home photo on the right; chat stays centered below. */}
+            <div className="grid items-center gap-10 lg:-mx-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] xl:-mx-12 2xl:-mx-28">
+              <div className="space-y-6 lg:text-left">
+                <TypedHeadline
+                  className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-[2.6rem] xl:text-[3.25rem]"
+                  lead="Tap your home equity"
+                  phrases={["and keep your low rate.", "with a reverse mortgage.", "with a HELOC.", "with a Reverse 2nd.", "with a DSCR loan."]}
+                />
+                <p className="mx-auto max-w-3xl text-base leading-relaxed sm:text-xl lg:mx-0">
+                  Access cash with HELOCs, reverse mortgages, and home loans. Ask our AI mortgage assistant anything, and our team will take it from
+                  there.
+                </p>
+                <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-brand-slate shadow-sm ring-1 ring-brand-steel/20">
+                  <span aria-hidden="true">⚡</span> HELOCs can close in as little as 5 days*
+                </p>
+              </div>
+              <div className="relative hidden lg:block">
+                <div aria-hidden="true" className="pointer-events-none absolute -inset-6 -z-10 rounded-[3rem] bg-brand-blue/25 blur-3xl" />
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-[0_24px_50px_-24px_rgba(57,58,62,0.5)] ring-4 ring-white">
+                  <Image
+                    src="/images/loans/dscr-single-family.jpg"
+                    alt="Sunny single-family home with a tile roof and a green front lawn"
+                    fill
+                    priority
+                    sizes="(min-width: 1280px) 520px, 440px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
             <div className="pt-4">
               <HeroChat examples={featured.map((e) => e.question)} />
             </div>
