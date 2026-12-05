@@ -6,6 +6,7 @@ import { EquitySlider } from "@/components/home/EquitySlider";
 import { FloatingCard } from "@/components/home/FloatingCard";
 import { GoalCards } from "@/components/home/GoalCards";
 import { HeroChat } from "@/components/home/HeroChat";
+import { HeroCollageColumn, HeroCollageStrip, LEFT_TILES, RIGHT_TILES } from "@/components/home/HeroCollage";
 import { LicensedStatesMap } from "@/components/home/LicensedStatesMap";
 import { QuestionFeed } from "@/components/home/QuestionFeed";
 import { ReviewsCarousel } from "@/components/Reviews";
@@ -35,7 +36,8 @@ export default function Home() {
         <section aria-label="Introduction" className="relative isolate overflow-hidden">
           <div aria-hidden="true" className="platinum" />
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-mist" />
-          <div className="relative mx-auto max-w-5xl space-y-6 px-4 pb-16 pt-14 text-center sm:px-6 sm:pt-20">
+          <div className="relative mx-auto max-w-[92rem] px-4 pb-16 pt-14 text-center sm:px-6 sm:pt-20">
+          <div className="mx-auto max-w-5xl space-y-6">
             <TypedHeadline
               className="text-4xl font-bold leading-tight tracking-tight sm:text-5xl lg:text-6xl"
               lead="Tap your home equity"
@@ -48,9 +50,15 @@ export default function Home() {
             <p className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-brand-slate shadow-sm ring-1 ring-brand-steel/20">
               <span aria-hidden="true">⚡</span> HELOCs can close in as little as 5 days*
             </p>
+          </div>
+          {/* Photo collage frames the chat: who each product is for, and why (mockup, Dec 2026). */}
+          <div className="mt-6 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,46rem)_minmax(0,1fr)]">
+            <HeroCollageColumn tiles={LEFT_TILES} side="left" />
+            <div className="min-w-0 space-y-6">
             <div className="pt-4">
               <HeroChat examples={featured.map((e) => e.question)} />
             </div>
+            <HeroCollageStrip />
             {/* 4.2 Questions people are asking */}
             {featured.length > 0 && (
               <div className="pt-6">
@@ -66,6 +74,9 @@ export default function Home() {
             <p className="mx-auto max-w-2xl text-xs leading-relaxed text-brand-slate">
               *Based on select HELOC programs. Timing varies with your application, property, and approval, and isn&apos;t guaranteed.
             </p>
+            </div>
+            <HeroCollageColumn tiles={RIGHT_TILES} side="right" />
+          </div>
           </div>
         </section>
 
